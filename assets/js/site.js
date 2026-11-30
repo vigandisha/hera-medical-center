@@ -50,6 +50,15 @@
     '<symbol id="i-file" viewBox="0 0 24 24"><path d="M6.5 3.5h7l4.5 4.5v12.5h-11.5Z M13.5 3.5V8H18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 13h6M9 16.5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>' +
     '<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>' +
     '<symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="9.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m4 17 5-4.5 4 3.5 3-2.5 4 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>' +
+    // Treatment icons (Dentistry page)
+    '<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m15 15 5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>' +
+    '<symbol id="i-brush" viewBox="0 0 24 24"><path d="M4 20 13 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><rect x="12.2" y="5.2" width="8" height="4.4" rx="1.2" transform="rotate(-45 16.2 7.4)" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M14.6 3.6 13.2 2.2M17.4 3.4l.4-1.9M19.5 5.5l1.9-.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>' +
+    '<symbol id="i-root" viewBox="0 0 24 24"><path d="M7.5 3.5c-2.5 0-4 2-4 4.5 0 2.4 1 4 1.6 6 .6 2 .8 6.5 2.6 6.5 1.7 0 1.5-4.5 2.6-5.6.4-.4 1-.4 1.4 0 1.1 1.1.9 5.6 2.6 5.6 1.8 0 2-4.5 2.6-6.5.6-2 1.6-3.6 1.6-6 0-2.5-1.5-4.5-4-4.5-1.7 0-2.6 1-4.5 1s-2.8-1-4.5-1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.6 8.5 8.8 16M14.4 8.5l.8 7.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>' +
+    '<symbol id="i-crown" viewBox="0 0 24 24"><path d="M4.5 17 3.5 8l5 3.8L12 5.5l3.5 6.3 5-3.8-1 9Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M5 20.5h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>' +
+    '<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>' +
+    '<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 4 3.5 8.5 12 13l8.5-4.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m3.5 12.5 8.5 4.5 8.5-4.5M3.5 16.5 12 21l8.5-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>' +
+    '<symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.5s6 6.4 6 10.5a6 6 0 0 1-12 0c0-4.1 6-10.5 6-10.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.5 14.5a2.6 2.6 0 0 0 2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>' +
+    '<symbol id="i-aligner" viewBox="0 0 24 24"><path d="M4.5 7c0 7.5 3.4 12 7.5 12s7.5-4.5 7.5-12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8.5 7c0 5 1.6 8 3.5 8s3.5-3 3.5-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M4.5 7h4M15.5 7h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>' +
     "</svg>";
 
   function icon(id, cls) { return '<svg class="' + (cls || "") + '" aria-hidden="true" focusable="false"><use href="#' + id + '"/></svg>'; }
@@ -69,7 +78,6 @@
     { href: "press.html", key: "press", label: t("Media", "Press") },
     { href: "index.html#kontakti", key: "contact", label: t("Kontakti", "Contact") }
   ];
-  var bookHref = "index.html#kontakti";
 
   function cur(key) { return key === page ? ' aria-current="page"' : ""; }
   function navItems() {
@@ -106,7 +114,6 @@
     '<a class="brand" href="index.html" aria-label="Hera Medical Center — ' + 'Ballina / Home"><img src="assets/img/logo-plum.png" alt="Hera Medical Center" width="573" height="241"></a>' +
     '<nav class="main-nav" aria-label="Kryesore / Main"><ul>' + navItems() + "</ul></nav>" +
     '<div class="header-actions">' + langSwitch("lang-desktop") +
-    '<a class="btn btn--sm" href="' + bookHref + '">' + t("Rezervo termin", "Book an appointment") + "</a>" +
     '<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-panel">' +
     '<span class="sr-label" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">' + t("Hap menynë", "Open menu") + "</span>" + icon("i-menu") + "</button>" +
     "</div></div></header>" +
@@ -114,7 +121,7 @@
     mobileItems() +
     "</ul></nav>" +
     '<div class="lang-row"><span>' + t("Gjuha", "Language") + "</span>" + langSwitch("lang-mobile") + "</div>" +
-    '<a class="btn" href="' + bookHref + '">' + t("Rezervo termin", "Book an appointment") + icon("i-arrow", "arrow") + "</a></div>";
+    "</div>";
 
   function phoneLink(p) { return '<a href="tel:' + p.replace(/\s/g, "") + '">' + p + "</a>"; }
   function phonesHTML(sep) {
@@ -140,13 +147,12 @@
     '<footer class="site-footer"><div class="wrap">' +
     '<div class="footer-top">' +
     '<div class="footer-brand"><img src="assets/img/logo-white.png" alt="Hera Medical Center" width="573" height="241" loading="lazy">' +
-    "<p>" + t("Stomatologji dhe diagnostikë me ultrazë, me kohë për pyetjet tuaja dhe shpjegime të qarta në çdo hap.", "Dentistry and diagnostic ultrasound, with time for your questions and clear explanations at every step.") + "</p>" +
     '<div class="socials">' +
     '<a href="' + (CLINIC.instagram || "#") + '" aria-label="Instagram' + (CLINIC.instagram ? "" : " (link për t’u shtuar / link to be added)") + '">' + icon("i-ig") + "</a>" +
     '<a href="' + (CLINIC.facebook || "#") + '" aria-label="Facebook' + (CLINIC.facebook ? "" : " (link për t’u shtuar / link to be added)") + '">' + icon("i-fb") + "</a>" +
     (CLINIC.youtube ? '<a href="' + CLINIC.youtube + '" target="_blank" rel="noopener" aria-label="YouTube — Dr. Visar Disha">' + icon("i-yt") + "</a>" : "") +
     (CLINIC.tiktok ? '<a href="' + CLINIC.tiktok + '" target="_blank" rel="noopener" aria-label="TikTok — Dr. Visar Disha">' + icon("i-tt") + "</a>" : "") +
-    '<a href="' + (CLINIC.whatsapp ? "https://wa.me/" + CLINIC.whatsapp : "#") + '" aria-label="WhatsApp' + (CLINIC.whatsapp ? "" : " (numri për t’u shtuar / number to be added)") + '">' + icon("i-wa") + "</a>" +
+    (CLINIC.whatsapp ? '<a href="https://wa.me/' + CLINIC.whatsapp + '" target="_blank" rel="noopener" aria-label="WhatsApp">' + icon("i-wa") + "</a>" : "") +
     "</div></div>" +
     "<div><h2>" + t("Shërbimet", "Services") + "</h2><ul>" +
     '<li><a href="dentistry.html">' + t("Stomatologji", "Dentistry") + "</a></li>" +

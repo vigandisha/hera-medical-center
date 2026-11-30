@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hera Editor</title>
+<link rel="icon" href="/assets/img/logo-mark.png" type="image/png">
+<style>
+  :root {
+    --plum: #3a2438; --accent: #a8346a; --blush: #fcf0f3; --line: #ecdfe3; --muted: #625660;
+    --ok: #1f6b4f; --ok-bg: #e7f4ee; --err: #a3243b; --err-bg: #fdecef; --paper: #fffbfa;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { font: 14px/1.4 "Segoe UI", system-ui, sans-serif; color: var(--plum); background: var(--paper); display: flex; flex-direction: column; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 16px; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 2px 8px rgba(58,36,56,.06); z-index: 2; }
+  .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; margin-right: 4px; }
+  .brand img { width: 24px; height: 24px; }
+  select, input[type=text], input[type=url] { font: inherit; color: inherit; border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; background: #fff; }
+  button { font: inherit; border: 1px solid var(--line); background: #fff; color: var(--plum); border-radius: 999px; padding: 6px 14px; cursor: pointer; font-weight: 600; }
+  button:hover:not(:disabled) { background: var(--blush); }
+  button:disabled { opacity: .45; cursor: default; }
+  button.primary { background: var(--plum); color: #fff; border-color: var(--plum); }
+  button.primary:hover:not(:disabled) { background: #4d3049; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+  .seg button { border: 0; border-radius: 0; padding: 6px 12px; }
+  .seg button[aria-pressed=true] { background: var(--plum); color: #fff; }
+  .spacer { flex: 1; }
+  .status { font-size: 13px; color: var(--muted); min-width: 120px; text-align: right; }
+  .status.dirty { color: var(--accent); font-weight: 600; }
+  .status.ok { color: var(--ok); }
+  .status.err { color: var(--err); font-weight: 600; }
+  .linkbar { display: none; align-items: center; gap: 8px; padding: 6px 16px; background: var(--blush); border-bottom: 1px solid var(--line); }
+  .linkbar.show { display: flex; }
+  .linkbar input { flex: 1; max-width: 520px; }
+  .help { padding: 6px 16px; font-size: 13px; color: var(--muted); background: #fff; border-bottom: 1px solid var(--line); }
+  iframe { flex: 1; width: 100%; border: 0; background: #fff; }
+  dialog { border: 1px solid var(--line); border-radius: 16px; padding: 0; width: min(640px, 94vw); max-height: 88vh; color: var(--plum); }
+  dialog::backdrop { background: rgba(36,26,34,.45); }
+  .dlg-head { padding: 16px 20px; border-bottom: 1px solid var(--line); font-weight: 700; font-size: 16px; }
+  .dlg-body { padding: 12px 20px; overflow: auto; max-height: 64vh; }
+  .dlg-foot { padding: 12px 20px; border-top: 1px solid var(--line); display: flex; justify-content: flex-end; gap: 8px; }
+  .field { display: grid; grid-template-columns: 150px 1fr; gap: 8px; align-items: center; margin: 6px 0; }
+  .field label { font-size: 13px; color: var(--muted); }
+  fieldset { border: 1px solid var(--line); border-radius: 10px; margin: 10px 0; padding: 6px 12px; }
+  legend { font-weight: 600; padding: 0 4px; }
+  @media (max-width: 700px) { .field { grid-template-columns: 1fr; gap: 2px; } .status { text-align: left; } }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <div class="brand"><img src="/assets/img/logo-mark.png" alt="">Hera editor</div>
+    <select id="page" aria-label="Page">
+      <option value="index.html">Home</option>
+      <option value="dentistry.html">Dentistry</option>
+      <option value="aesthetics.html">Aesthetics</option>
+      <option value="ultrasound.html">Ultrasound</option>
+      <option value="press.html">Press</option>
+      <option value="privacy.html">Privacy</option>
+    </select>
+    <div class="seg" role="group" aria-label="Language to edit">
+      <button type="button" data-lang="sq" aria-pressed="true">Shqip</button>
+      <button type="button" data-lang="en" aria-pressed="false">English</button>
+    </div>
+    <button type="button" id="clinicBtn">Clinic details</button>
+    <button type="button" id="viewBtn" title="Open the real page in a new tab">View page ↗</button>
+    <span class="spacer"></span>
+    <span class="status" id="status">Loading…</span>
+    <button type="button" id="discardBtn" disabled>Discard changes</button>
+    <button type="button" id="saveBtn" class="primary" disabled>Save</button>
+  </div>
+  <div class="linkbar" id="linkbar">
+    <strong>Link:</strong>
+    <input type="text" id="linkHref" aria-label="Link address" placeholder="https://… or tel:+383… or page.html">
+    <button type="button" id="linkApply">Apply</button>
+  </div>
+  <div class="help">Click any text to change it. Click a photo to replace it. Click inside a button or link to change where it goes. Shift+Enter starts a new line. Header and footer are edited under <b>Clinic details</b>.</div>
+  <iframe id="frame" title="Page being edited"></iframe>
+  <input type="file" id="imgFile" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+
+  <dialog id="clinicDlg">
+    <form method="dialog">
+      <div class="dlg-head">Clinic details (header, footer, contact)</div>
+      <div class="dlg-body" id="clinicBody"></div>
+      <div class="dlg-foot">
+        <button value="cancel">Cancel</button>
+        <button value="save" class="primary" id="clinicSave">Save clinic details</button>
+      </div>
+    </form>
+  </dialog>
+
+<script>
+(function () {
+  var frame = document.getElementById("frame");
+  var pageSel = document.getElementById("page");
+  var statusEl = document.getElementById("status");
+  var saveBtn = document.getElementById("saveBtn");
+  var discardBtn = document.getElementById("discardBtn");
+  var linkbar = document.getElementById("linkbar");
+  var linkHref = document.getElementById("linkHref");
+  var imgFile = document.getElementById("imgFile");
+  var doc = null, originalLang = "sq", editLang = "sq", dirty = false, currentLink = null, currentImg = null;
+  var pageVersion = null, clinicVersion = null;
+
+  function setStatus(text, cls) { statusEl.textContent = text; statusEl.className = "status" + (cls ? " " + cls : ""); }
+  function setDirty(d) {
+    dirty = d; saveBtn.disabled = !d; discardBtn.disabled = !d;
+    if (d) setStatus("Unsaved changes", "dirty");
+  }
+
+  function startPage() {
+    var q = new URLSearchParams(location.search).get("page");
+    if (q && pageSel.querySelector('option[value="' + q + '"]')) pageSel.value = q;
+    load();
+  }
+
+  function load() {
+    setDirty(false); setStatus("Loading…"); linkbar.classList.remove("show");
+    pageVersion = null;
+    var url = "/" + pageSel.value + "?__edit=1&t=" + Date.now();
+    fetch(url).then(function (r) { pageVersion = r.headers.get("X-Hera-Version"); frame.src = url; })
+      .catch(function () { setStatus("The editor server is not running. Start it with Start editor.cmd", "err"); });
+    history.replaceState(null, "", "?page=" + pageSel.value);
+  }
+
+  frame.addEventListener("load", function () {
+    doc = frame.contentDocument;
+    if (!doc || !doc.body) return;
+    originalLang = doc.documentElement.getAttribute("lang") || "sq";
+    var st = doc.createElement("style");
+    st.id = "hera-editor-style";
+    st.textContent =
+      ".reveal{opacity:1!important;transform:none!important}" +
+      "body [contenteditable], body{outline:none}" +
+      "body :is(h1,h2,h3,h4,p,li,span,a,em,strong,figcaption,blockquote,td,th,label,small,dt,dd):hover{outline:1px dashed rgba(168,52,106,.45);outline-offset:2px}" +
+      "img{cursor:pointer} img:hover{outline:3px solid rgba(168,52,106,.7)!important;outline-offset:-3px}" +
+      ".hera-ed-link{outline:2px solid #a8346a!important;outline-offset:2px}" +
+      ".ph{background:#fff4dc}";
+    doc.head.appendChild(st);
+    addIcons(doc);
+    applyLang();
+    doc.body.setAttribute("contenteditable", "true");
+    doc.body.setAttribute("spellcheck", "false");
+    doc.addEventListener("input", function () { setDirty(true); });
+    doc.addEventListener("click", onFrameClick, true);
+    doc.addEventListener("keydown", onFrameKey);
+    doc.addEventListener("paste", onPaste);
+    doc.addEventListener("selectionchange", onSelection);
+    setStatus("No changes");
+  });
+
+  // The page's scripts are off while editing, and site.js is what adds the icon set to the page.
+  // Load the same icons here so they show in the editor. They are taken out again when saving.
+  var spriteHTML = null;
+  function addIcons(d) {
+    function insert() {
+      if (!spriteHTML || d !== doc || d.getElementById("hera-editor-sprite")) return;
+      var box = d.createElement("div");
+      box.id = "hera-editor-sprite"; box.setAttribute("contenteditable", "false");
+      box.style.cssText = "position:absolute;width:0;height:0;overflow:hidden";
+      box.innerHTML = spriteHTML;
+      d.body.insertBefore(box, d.body.firstChild);
+    }
+    if (spriteHTML) return insert();
+    fetch("/assets/js/site.js?t=" + Date.now()).then(function (r) { return r.text(); }).then(function (src) {
+      var start = src.indexOf("var SPRITE =");
+      var end = src.indexOf('"</svg>";', start);
+      if (start < 0 || end < 0) return;
+      spriteHTML = new Function("return (" + src.slice(start + "var SPRITE =".length, end + '"</svg>"'.length) + ");")();
+      insert();
+    }).catch(function () { /* icons just stay hidden in the editor */ });
+  }
+
+  function applyLang() {
+    if (doc) doc.documentElement.setAttribute("lang", editLang);
+    Array.prototype.forEach.call(document.querySelectorAll("[data-lang]"), function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === editLang));
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-lang]"), function (b) {
+    b.addEventListener("click", function () { editLang = b.getAttribute("data-lang"); applyLang(); });
+  });
+
+  function onFrameClick(e) {
+    var a = e.target.closest && e.target.closest("a");
+    if (a) e.preventDefault();
+    if (e.target.tagName === "IMG") {
+      e.preventDefault();
+      currentImg = e.target;
+      imgFile.value = "";
+      imgFile.click();
+    }
+  }
+  function onFrameKey(e) {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      // Enter and Shift+Enter both add a line break, so the page structure stays intact.
+      doc.execCommand("insertLineBreak");
+    }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") { e.preventDefault(); save(); }
+  }
+  function onPaste(e) {
+    e.preventDefault();
+    var text = (e.clipboardData || window.clipboardData).getData("text/plain");
+    doc.execCommand("insertText", false, text);
+  }
+  function onSelection() {
+    var sel = doc.getSelection();
+    var node = sel && sel.anchorNode;
+    var el = node && (node.nodeType === 1 ? node : node.parentElement);
+    var a = el && el.closest && el.closest("a");
+    if (currentLink && currentLink !== a) currentLink.classList.remove("hera-ed-link");
+    if (a) {
+      if (currentLink !== a) { linkHref.value = a.getAttribute("href") || ""; }
+      currentLink = a; a.classList.add("hera-ed-link"); linkbar.classList.add("show");
+    } else {
+      currentLink = null; linkbar.classList.remove("show");
+    }
+  }
+  document.getElementById("linkApply").addEventListener("click", function () {
+    if (!currentLink) return;
+    currentLink.setAttribute("href", linkHref.value.trim());
+    setDirty(true);
+  });
+  linkHref.addEventListener("keydown", function (e) { if (e.key === "Enter") document.getElementById("linkApply").click(); });
+
+  imgFile.addEventListener("change", function () {
+    var f = imgFile.files[0];
+    if (!f || !currentImg) return;
+    if (f.size > 8 * 1024 * 1024) { setStatus("Image is over 8 MB, please use a smaller one", "err"); return; }
+    setStatus("Uploading image…");
+    fetch("/__upload?name=" + encodeURIComponent(f.name), { method: "POST", headers: { "X-Hera-Editor": "1" }, body: f })
+      .then(function (r) { return r.text().then(function (t) { if (!r.ok) throw new Error(t); return t; }); })
+      .then(function (path) {
+        currentImg.setAttribute("src", path);
+        currentImg.removeAttribute("srcset"); currentImg.removeAttribute("sizes");
+        var pic = currentImg.parentElement;
+        if (pic && pic.tagName === "PICTURE") Array.prototype.forEach.call(pic.querySelectorAll("source"), function (s) { s.remove(); });
+        setDirty(true);
+      })
+      .catch(function (err) { setStatus("Upload failed: " + err.message, "err"); });
+  });
+
+  function serialize() {
+    var root = doc.documentElement.cloneNode(true);
+    var st = root.querySelector("#hera-editor-style"); if (st) st.remove();
+    var sp = root.querySelector("#hera-editor-sprite"); if (sp) sp.remove();
+    var body = root.querySelector("body");
+    body.removeAttribute("contenteditable"); body.removeAttribute("spellcheck");
+    Array.prototype.forEach.call(root.querySelectorAll(".hera-ed-link"), function (el) {
+      el.classList.remove("hera-ed-link"); if (!el.getAttribute("class")) el.removeAttribute("class");
+    });
+    root.setAttribute("lang", originalLang);
+    var html = "<!doctype html>\n" + root.outerHTML + "\n";
+    return html.replace(/<script type="text\/hera-off"/g, "<script")
+      .replace(/><head>/, ">\n<head>")
+      .replace(/\s*<\/body><\/html>\s*$/, "\n</body>\n</html>\n");
+  }
+
+  function save() {
+    if (!doc || !dirty) return;
+    saveBtn.disabled = true; setStatus("Saving…");
+    fetch("/__save?file=" + encodeURIComponent(pageSel.value) + "&version=" + encodeURIComponent(pageVersion || ""), {
+      method: "POST", headers: { "X-Hera-Editor": "1", "Content-Type": "text/html; charset=utf-8" }, body: serialize()
+    })
+      .then(function (r) { return r.text().then(function (t) { if (!r.ok) throw new Error(t); return t; }); })
+      .then(function (v) { pageVersion = v; dirty = false; discardBtn.disabled = true; setStatus("Saved ✓ " + new Date().toLocaleTimeString(), "ok"); })
+      .catch(function (err) { saveBtn.disabled = false; setStatus("Save failed: " + err.message, "err"); });
+  }
+  saveBtn.addEventListener("click", save);
+  document.addEventListener("keydown", function (e) { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") { e.preventDefault(); save(); } });
+
+  discardBtn.addEventListener("click", function () { if (confirm("Throw away the unsaved changes on this page?")) load(); });
+  var lastPage = pageSel.value;
+  pageSel.addEventListener("change", function () {
+    if (dirty && !confirm("You have unsaved changes on this page. Leave without saving?")) { pageSel.value = lastPage; return; }
+    lastPage = pageSel.value; load();
+  });
+  document.getElementById("viewBtn").addEventListener("click", function () { window.open("/" + pageSel.value + "?lang=" + editLang, "_blank"); });
+  window.addEventListener("beforeunload", function (e) { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+
+  /* ---------- Clinic details (assets/js/clinic.js) ---------- */
+  var dlg = document.getElementById("clinicDlg"), clinicBody = document.getElementById("clinicBody"), clinic = null;
+  var LABELS = { phones: "Phone numbers", whatsapp: "WhatsApp", email: "Email", address: "Address", hours: "Opening hours",
+    instagram: "Instagram link", facebook: "Facebook link", youtube: "YouTube link", tiktok: "TikTok link",
+    sq: "Shqip", en: "English", de: "Deutsch", time: "Time", closed: "Closed" };
+  function label(k) { return LABELS[k] || k; }
+
+  function build(obj, container, path) {
+    Object.keys(obj).forEach(function (k) {
+      var v = obj[k], p = path.concat(k);
+      if (v !== null && typeof v === "object") {
+        var fs = document.createElement("fieldset");
+        var lg = document.createElement("legend");
+        lg.textContent = Array.isArray(obj) ? "#" + (Number(k) + 1) : label(k);
+        fs.appendChild(lg); container.appendChild(fs); build(v, fs, p);
+      } else {
+        var row = document.createElement("div"); row.className = "field";
+        var id = "f-" + p.join("-");
+        var lb = document.createElement("label"); lb.htmlFor = id;
+        lb.textContent = Array.isArray(obj) ? label(path[path.length - 1]) + " " + (Number(k) + 1) : label(k);
+        var inp = document.createElement("input"); inp.id = id; inp.dataset.path = JSON.stringify(p);
+        if (typeof v === "boolean") { inp.type = "checkbox"; inp.checked = v; } else { inp.type = "text"; inp.value = v; }
+        row.appendChild(lb); row.appendChild(inp); container.appendChild(row);
+      }
+    });
+  }
+  document.getElementById("clinicBtn").addEventListener("click", function () {
+    fetch("/assets/js/clinic.js?t=" + Date.now()).then(function (r) { clinicVersion = r.headers.get("X-Hera-Version"); return r.text(); }).then(function (t) {
+      var json = t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1);
+      clinic = JSON.parse(json);
+      clinicBody.innerHTML = ""; build(clinic, clinicBody, []);
+      dlg.showModal();
+    }).catch(function (err) { setStatus("Could not read clinic details: " + err.message, "err"); });
+  });
+  dlg.addEventListener("close", function () {
+    if (dlg.returnValue !== "save" || !clinic) return;
+    Array.prototype.forEach.call(clinicBody.querySelectorAll("input"), function (inp) {
+      var p = JSON.parse(inp.dataset.path), o = clinic;
+      for (var i = 0; i < p.length - 1; i++) o = o[p[i]];
+      o[p[p.length - 1]] = inp.type === "checkbox" ? inp.checked : inp.value;
+    });
+    var text = "window.HERA_CLINIC = " + JSON.stringify(clinic, null, 1) + ";\n";
+    fetch("/__save?file=" + encodeURIComponent("assets/js/clinic.js") + "&version=" + encodeURIComponent(clinicVersion || ""), {
+      method: "POST", headers: { "X-Hera-Editor": "1", "Content-Type": "text/javascript; charset=utf-8" }, body: text
+    })
+      .then(function (r) { return r.text().then(function (t) { if (!r.ok) throw new Error(t); }); })
+      .then(function () { setStatus("Clinic details saved ✓", "ok"); })
+      .catch(function (err) { setStatus("Save failed: " + err.message, "err"); });
+  });
+
+  startPage();
+})();
+</script>
+</body>
+</html>

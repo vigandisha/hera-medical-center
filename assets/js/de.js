@@ -16,7 +16,8 @@ window.HERA_DE = {
  "I live outside Kosovo. How can I plan my treatment?": "Ich lebe außerhalb des Kosovo. Wie kann ich meine Behandlung planen?",
  "Contact us before you travel and tell us what you need. We give you a preliminary orientation and coordinate appointments so your visit is well planned. Find out more under <a href=\"index.html#turizem-dentar\">Dental Tourism</a>.": "Kontaktieren Sie uns vor Ihrer Reise und schildern Sie uns Ihr Anliegen. Wir geben Ihnen eine erste Einschätzung und stimmen die Termine ab, damit Ihr Besuch gut geplant ist. Mehr dazu unter <a href=\"index.html#turizem-dentar\">Dentaltourismus</a>.",
  "How can I book an appointment?": "Wie kann ich einen Termin vereinbaren?",
- "Call us or send a request through the form in the contact section. We will contact you to confirm the date and time.": "Rufen Sie uns an oder senden Sie eine Anfrage über das Formular im Kontaktbereich. Wir melden uns, um Datum und Uhrzeit zu bestätigen.",
+ "Call us and we will set the date and time together.": "Rufen Sie uns an, und wir vereinbaren gemeinsam Datum und Uhrzeit.",
+ "To book an appointment, please call us.": "Um einen Termin zu vereinbaren, rufen Sie uns bitte an.",
  "View examinations": "Untersuchungen ansehen",
  "Show more photos": "Weitere Fotos anzeigen",
  "Show fewer": "Weniger anzeigen",
@@ -215,7 +216,7 @@ window.HERA_DE = {
  "Interactive map": "Interaktive Karte",
  "International patient inquiry": "Anfrage für internationale Patienten",
  "International training": "Internationale Fortbildung",
- "It depends on the type of examination. <span class=\"ph\">[Typical duration — to be confirmed by the clinic]</span>": "Das hängt von der Art der Untersuchung ab. <span class=\"ph\">[Übliche Dauer — wird von der Klinik bestätigt]</span>",
+ "It depends on the type of examination.": "Das hängt von der Art der Untersuchung ab.",
  "It depends on your oral health. After your check-up, the dentist will recommend when to come back for your next visit.": "Das hängt von Ihrer Mundgesundheit ab. Nach der Kontrolle empfiehlt Ihnen die Zahnärztin, wann Sie wiederkommen sollten.",
  "I’m anxious about the dentist. What can I do?": "Ich habe Angst vor dem Zahnarzt. Was kann ich tun?",
  "Just a gel and a light probe on the skin.": "Nur etwas Gel und ein leichter Schallkopf auf der Haut.",
@@ -307,7 +308,7 @@ window.HERA_DE = {
  "The book “Protetika Paraklinike Mobile — Protezat Totale” by Visar Disha, Kujtim Shala and Fatbardhë Gashi, published by Botimet URA": "Das Buch „Protetika Paraklinike Mobile — Protezat Totale“ von Visar Disha, Kujtim Shala und Fatbardhë Gashi, erschienen bei Botimet URA",
  "The departure date must be after the arrival date.": "Das Abreisedatum muss nach dem Anreisedatum liegen.",
  "The doctor explains the findings and, when needed, the next steps. You can return to your usual activities straight away.": "Die Ärztin erklärt die Befunde und, falls nötig, die nächsten Schritte. Danach können Sie sofort Ihrem Alltag nachgehen.",
- "The doctor explains the main findings during or right after the examination. <span class=\"ph\">[How and when the written report is provided — to be confirmed]</span>": "Die Ärztin erklärt die wichtigsten Befunde während oder direkt nach der Untersuchung. <span class=\"ph\">[Wie und wann der schriftliche Befund ausgehändigt wird — wird bestätigt]</span>",
+ "The doctor explains the main findings during or right after the examination.": "Die Ärztin erklärt die wichtigsten Befunde während oder direkt nach der Untersuchung.",
  "The doctor listens, examines and explains the findings. If treatment is needed, we discuss the options and costs before you begin.": "Die Ärztin oder der Arzt hört zu, untersucht und erklärt die Befunde. Ist eine Behandlung nötig, besprechen wir Möglichkeiten und Kosten, bevor es losgeht.",
  "The doctor performing an ultrasound examination": "Die Ärztin bei einer Ultraschalluntersuchung",
  "The list of examinations will be published once confirmed by the clinic. Until then, contact us and we’ll tell you whether the exam you need is available here.": "Die Liste der Untersuchungen wird nach Bestätigung durch die Klinik veröffentlicht. Bis dahin sagen wir Ihnen gerne, ob die gewünschte Untersuchung bei uns möglich ist.",
@@ -472,5 +473,6 @@ window.HERA_DE = {
  "Highlights": "Im Fokus",
  "Publications and achievements": "Publikationen und Erfolge",
  "Archive": "Archiv",
- "All articles": "Alle Artikel"
+ "All articles": "Alle Artikel",
+ "<p>Dr. Fatbardhë Gashi is a doctor of dental medicine who graduated in December 2020 from the Faculty of Medicine, Department of Dentistry, at the University of Prishtina. After completing her studies she practised in the private sector, and she is now part of the Hera Medical Center team.</p><p>She has taken part in national and international dental congresses, continuously following current scientific and professional developments. She has complemented her training with specialised courses in endodontics in Kosovo, implantology in North Macedonia, cosmetic dentistry in Albania and facial aesthetics in Greece.</p><p>Throughout her career she has co-authored articles published in dental journals, strengthening her connection with scientific research and the professional literature. In the book Protetika Paraklinike Mobile – Protezat Totale (Preclinical Removable Prosthodontics – Complete Dentures) she is the third author, contributing practical and professional assessments that reflect her commitment to scientific development and clinical practice.</p>": "<p>Dr. Fatbardhë Gashi ist Zahnärztin und schloss im Dezember 2020 ihr Studium an der Medizinischen Fakultät, Abteilung Zahnmedizin, der Universität Prishtina ab. Nach dem Studium war sie im privaten Sektor tätig und ist heute Teil des Teams des Hera Medical Center.</p><p>Sie hat an nationalen und internationalen zahnmedizinischen Kongressen teilgenommen und verfolgt kontinuierlich die aktuellen wissenschaftlichen und fachlichen Entwicklungen. Ihre Ausbildung hat sie durch spezialisierte Fortbildungen in Endodontie im Kosovo, Implantologie in Nordmazedonien, ästhetischer Zahnmedizin in Albanien und Gesichtsästhetik in Griechenland ergänzt.</p><p>Im Laufe ihrer beruflichen Tätigkeit war sie Mitautorin von Artikeln in zahnmedizinischen Fachzeitschriften und hat so ihre Verbindung zur wissenschaftlichen Forschung und Fachliteratur gestärkt. Im Buch „Protetika Paraklinike Mobile – Protezat Totale“ (Präklinische herausnehmbare Prothetik – Totalprothesen) ist sie Drittautorin und trägt praktische und fachliche Einschätzungen bei, die ihr Engagement für die wissenschaftliche Entwicklung und die klinische Praxis widerspiegeln.</p>"
 };
